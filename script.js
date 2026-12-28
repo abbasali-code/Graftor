@@ -12,10 +12,10 @@
     };
 
     menuButton.addEventListener("click", () => {
-      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!isOpen));
-      menuButton.setAttribute("aria-label", isOpen ? "باز کردن منو" : "بستن منو");
-      navigation.classList.toggle("is-open", !isOpen);
+      const open = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!open));
+      menuButton.setAttribute("aria-label", open ? "باز کردن منو" : "بستن منو");
+      navigation.classList.toggle("is-open", !open);
     });
 
     navigation.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
@@ -27,53 +27,36 @@
     });
   }
 
-  const yearElement = document.getElementById("current-year");
-  if (yearElement) yearElement.textContent = String(new Date().getFullYear());
+  const year = document.getElementById("current-year");
+  if (year) year.textContent = String(new Date().getFullYear());
 
   const backToTop = document.querySelector(".back-to-top");
-  const updateScrollUi = () => {
-    if (backToTop) backToTop.classList.toggle("is-visible", window.scrollY > 560);
+  const updateScroll = () => {
+    if (backToTop) backToTop.classList.toggle("is-visible", window.scrollY > 420);
   };
-  window.addEventListener("scroll", updateScrollUi, { passive: true });
-  updateScrollUi();
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  updateScroll();
 
-  const revealItems = document.querySelectorAll(".reveal");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    const observer = new IntersectionObserver((entries, currentObserver) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          currentObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -28px 0px" });
-    revealItems.forEach((item) => observer.observe(item));
-  } else {
-    revealItems.forEach((item) => item.classList.add("is-visible"));
-  }
-
-  const sections = document.querySelectorAll("main section[id]");
   const navLinks = document.querySelectorAll(".nav-link");
-  if ("IntersectionObserver" in window && sections.length && navLinks.length) {
-    const sectionObserver = new IntersectionObserver((entries) => {
+  const sections = document.querySelectorAll("main section[id]");
+  if ("IntersectionObserver" in window && navLinks.length && sections.length) {
+    const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         navLinks.forEach((link) => {
           link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
         });
       });
-    }, { rootMargin: "-35% 0px -55% 0px" });
-    sections.forEach((section) => sectionObserver.observe(section));
+    }, { rootMargin: "-38% 0px -55% 0px" });
+    sections.forEach((section) => observer.observe(section));
   }
 
-  // Grafti chatbot: intentionally answers only from the channel details provided.
   const bot = document.getElementById("graftor-bot");
   const launcher = document.getElementById("bot-launcher");
   const panel = document.getElementById("bot-panel");
   const hint = document.getElementById("bot-hint");
-  const closeBot = document.querySelector(".bot-close");
-  const closeHint = document.querySelector(".bot-hint-close");
+  const closeButton = document.querySelector(".bot-close");
+  const hintClose = document.querySelector(".bot-hint-close");
   const form = document.getElementById("bot-form");
   const input = document.getElementById("bot-input");
   const messages = document.getElementById("bot-messages");
@@ -81,7 +64,7 @@
   const channelUrl = "https://web.eitaa.com/#@Geraf_Tor_ir";
 
   const openBot = () => {
-    if (!bot || !panel || !launcher) return;
+    if (!bot || !launcher || !panel) return;
     panel.hidden = false;
     bot.classList.add("is-open");
     launcher.setAttribute("aria-expanded", "true");
@@ -90,23 +73,23 @@
   };
 
   const hideBot = () => {
-    if (!bot || !panel || !launcher) return;
+    if (!bot || !launcher || !panel) return;
     panel.hidden = true;
     bot.classList.remove("is-open");
     launcher.setAttribute("aria-expanded", "false");
   };
 
   if (launcher) launcher.addEventListener("click", () => panel.hidden ? openBot() : hideBot());
-  if (closeBot) closeBot.addEventListener("click", hideBot);
-  if (closeHint) closeHint.addEventListener("click", () => { hint.hidden = true; });
+  if (closeButton) closeButton.addEventListener("click", hideBot);
+  if (hintClose) hintClose.addEventListener("click", () => { hint.hidden = true; });
 
-  const addMessage = (text, sender = "assistant", withChannelLink = false) => {
+  const addMessage = (message, sender, linkToChannel) => {
     if (!messages) return;
     const bubble = document.createElement("div");
     bubble.className = "bot-message " + (sender === "user" ? "bot-message-user" : "bot-message-assistant");
-    bubble.textContent = text;
+    bubble.textContent = message;
 
-    if (withChannelLink) {
+    if (linkToChannel) {
       const link = document.createElement("a");
       link.href = channelUrl;
       link.target = "_blank";
@@ -120,77 +103,69 @@
     messages.scrollTop = messages.scrollHeight;
   };
 
-  const normalize = (value) => value
-    .toLowerCase()
+  const normalize = (value) => value.toLowerCase()
     .replace(/[\u064A\u0649]/g, "ی")
     .replace(/[\u0643]/g, "ک")
     .replace(/[\u064B-\u065F\u0670]/g, "")
     .replace(/[\u200c\s]/g, "");
 
-  const getAnswer = (question) => {
+  const answerQuestion = (question) => {
     const q = normalize(question);
 
     if (/سلام|درود|خوبی|چطوری/.test(q)) {
-      return { text: "سلام به روی ماهت! 🤖💙 من گرافتی‌ام؛ راهنمای کوچولوی گرافتور. درباره کانال، آموزش‌ها یا ابزارها بپرس." };
+      return { text: "سلام! من گرافتی‌ام؛ راهنمای گرافتور. درباره‌ی کانال، آموزش‌ها یا ابزارها بپرس." };
     }
-    if (/گرافتور|چیست|چیه|معرفی|درباره/.test(q)) {
-      return { text: "گرافتور یک کانال آموزش‌محور در زمینه طراحی گرافیکه. طبق توضیح معرفی کانال، تمرکز اصلیش روی آموزش‌های گرافیکه و در کنارش ابزارها و نمونه‌کارهای پوستر هم منتشر می‌کنه." };
+    if (/گرافتور|چیه|چیست|معرفی|درباره/.test(q)) {
+      return { text: "گرافتور یک کانال آموزش‌محور درباره‌ی طراحی گرافیکه. در کنارش ابزارهای طراحی و نمونه‌کارهای پوستر هم منتشر می‌کنه." };
     }
-    if (/آموزش|یادگیری|یادبگیر|درس/.test(q)) {
-      return { text: "بخش اصلی محتوای گرافتور آموزش گرافیکه. برای دیدن آموزش‌های منتشرشده، بهتره مستقیم کانال ایتا رو بررسی کنی." , link: true };
+    if (/آموزش|یادگیری|درس/.test(q)) {
+      return { text: "آموزش، محور اصلی محتوای گرافتوره. برای دیدن آموزش‌های منتشرشده، کانال ایتا رو باز کن.", link: true };
     }
-    if (/ابزار|منبع|نرم‌افزار|نرم افزار/.test(q)) {
-      return { text: "در کنار آموزش‌ها، ابزارهای مرتبط با طراحی هم توی گرافتور معرفی می‌شن. برای دیدن معرفی‌های واقعی و جدید، کانال رو باز کن." , link: true };
+    if (/ابزار|منبع|نرم.?افزار/.test(q)) {
+      return { text: "در کنار آموزش‌ها، ابزارهای مرتبط با طراحی هم در کانال معرفی می‌شن. فهرست مطالب رو در خود کانال ببین.", link: true };
     }
-    if (/پوستر|نمونه‌کار|نمونه کار|کارها/.test(q)) {
-      return { text: "آره! طبق توضیحی که از کانال دادی، نمونه‌کارهای پوستر هم منتشر می‌شن. من خودِ پست‌ها رو اینجا نمی‌بینم؛ برای دیدن طرح‌ها باید وارد کانال بشی." , link: true };
+    if (/پوستر|نمونه.?کار/.test(q)) {
+      return { text: "نمونه‌کارهای پوستر هم از موضوعات کانال گرافتوره. برای دیدن خود طرح‌ها وارد کانال شو.", link: true };
     }
     if (/عضو|عضویت|ایتا|لینک|کانال/.test(q)) {
-      return { text: "برای دیدن کانال گرافتور و دنبال کردن آموزش‌ها، از این لینک وارد ایتا شو:" , link: true };
+      return { text: "برای ورود به کانال گرافتور از لینک زیر استفاده کن.", link: true };
     }
     if (/تعداد|دنبال.?کننده|فالوئر/.test(q)) {
-      return { text: "طبق اطلاعاتی که از مدیر سایت دارم، کانال حدود ۱۲۰۰ دنبال‌کننده داشته. این عدد تقریبیه و ممکنه تغییر کرده باشه." };
+      return { text: "من آمار زنده‌ی دنبال‌کننده‌ها رو ندارم؛ برای عدد فعلی، خود کانال ایتا رو ببین." , link: true };
     }
-    if (/قیمت|هزینه|دوره|ثبت.?نام|کلاس|مدرس/.test(q)) {
-      return { text: "درباره دوره‌ها، قیمت‌ها یا ثبت‌نام اطلاعات تأییدشده‌ای ندارم؛ نمی‌خوام چیزی رو از خودم بسازم! 😅 بهتره اطلاعیه‌های خود کانال رو بررسی کنی.", link: true };
-    }
-
-    return { text: "اِمم... این یکی رو دقیق نمی‌دونم! 😅 من فعلاً فقط درباره معرفی گرافتور، آموزش‌های گرافیک، ابزارها، نمونه‌کارهای پوستر و راه عضویت اطلاعات دارم." };
+    return { text: "این مورد رو دقیق نمی‌دونم و نمی‌خوام جواب ساختگی بدم. درباره‌ی معرفی گرافتور، آموزش‌ها، ابزارها و نمونه‌کارهای پوستر می‌تونم راهنمایی‌ات کنم." };
   };
 
   let replyTimer;
-  const askBot = (question) => {
-    const cleaned = question.trim();
-    if (!cleaned) return;
+  const ask = (value) => {
+    const question = value.trim();
+    if (!question) return;
     openBot();
-    addMessage(cleaned, "user");
+    addMessage(question, "user", false);
     if (input) input.value = "";
 
     const typing = document.createElement("div");
-    typing.className = "bot-message bot-message-assistant bot-typing";
-    typing.setAttribute("aria-label", "گرافتی در حال نوشتن است");
-    typing.innerHTML = "<i></i><i></i><i></i>";
+    typing.className = "bot-message bot-message-assistant";
+    typing.textContent = "گرافتی داره فکر می‌کنه…";
     messages.appendChild(typing);
     messages.scrollTop = messages.scrollHeight;
 
     window.clearTimeout(replyTimer);
     replyTimer = window.setTimeout(() => {
       typing.remove();
-      const answer = getAnswer(cleaned);
+      const answer = answerQuestion(question);
       addMessage(answer.text, "assistant", Boolean(answer.link));
-    }, 520);
+    }, 420);
   };
 
-  if (form) {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      askBot(input ? input.value : "");
-    });
-  }
+  if (form) form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    ask(input ? input.value : "");
+  });
 
   if (suggestions) {
-    suggestions.querySelectorAll("button[data-question]").forEach((button) => {
-      button.addEventListener("click", () => askBot(button.dataset.question || ""));
+    suggestions.querySelectorAll("[data-question]").forEach((button) => {
+      button.addEventListener("click", () => ask(button.dataset.question || ""));
     });
   }
 })();
