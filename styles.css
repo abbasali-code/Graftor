@@ -643,3 +643,22 @@ h1, h2, h3, h4, h5, h6 {
 @media (prefers-reduced-motion: reduce) {
   .bot-character { animation: none !important; }
 }
+
+
+/* Stable, grounded Grafti: walks in place without bouncing or drifting */
+.graftor-bot{right:max(18px,calc((100vw - 1160px)/2));bottom:14px;width:132px;height:184px}
+.bot-launcher{width:132px!important;height:180px!important;right:0;bottom:0;padding:0 0 15px!important;transform:none!important;animation:none!important;display:grid;place-items:end center}
+.bot-character{display:block;width:124px!important;height:174px!important;object-fit:contain;overflow:visible;transform:none!important;animation:none!important;filter:drop-shadow(0 8px 11px rgba(8,39,101,.19))}
+.bot-launcher-pulse{display:none!important}
+.bot-launcher-label{bottom:0;padding:3px 14px;border-color:#dce8fb;color:#1552c8;font-size:10px}
+.bot-hint{right:91px;bottom:111px;width:224px}
+.bot-panel{bottom:188px;width:min(355px,calc(100vw - 28px))}
+.graftor-bot.is-open .bot-character{transform:none!important;animation:none!important}
+@media(max-width:520px){
+ .graftor-bot{right:5px;bottom:6px;width:122px;height:170px;transform:none}
+ .bot-launcher{width:122px!important;height:168px!important}
+ .bot-character{width:116px!important;height:163px!important}
+ .bot-panel{bottom:176px}
+ .bot-hint{right:82px;bottom:102px;width:min(215px,calc(100vw - 118px))}
+}
+@media(prefers-reduced-motion:reduce){.bot-character{animation:none!important}}

@@ -7,7 +7,8 @@
 - `index.html` — صفحه اصلی فارسی و راست‌چین
 - `styles.css` — طراحی واکنش‌گرا و هویت بصری آبی
 - `script.js` — منوی موبایل، فیلتر گالری و انیمیشن‌های ظریف
-- `assets/graftor-logo.webp` — لوگوی ارسالی گرافتور
+- `assets/graftor-logo.svg` — لوگوی ارسالی گرافتور
+- `assets/grafti.svg` — شخصیت متحرک گرافتی
 - `assets/favicon.svg` — آیکن مرورگر
 
 ## انتشار با GitHub Pages
