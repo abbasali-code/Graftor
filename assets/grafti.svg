@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 650" width="500" height="650">
+<defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8dceff"/><stop offset=".22" stop-color="#368bff"/><stop offset=".58" stop-color="#0754dc"/><stop offset="1" stop-color="#05256f"/></linearGradient>
+  <linearGradient id="blueSide" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#08236e"/><stop offset=".48" stop-color="#1166ec"/><stop offset="1" stop-color="#74bdff"/></linearGradient>
+  <linearGradient id="blueTop" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a8d9ff"/><stop offset=".25" stop-color="#378cff"/><stop offset="1" stop-color="#0751ca"/></linearGradient>
+  <linearGradient id="whiteMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".38" stop-color="#e6f1ff"/><stop offset=".72" stop-color="#aebfdf"/><stop offset="1" stop-color="#7289b7"/></linearGradient>
+  <linearGradient id="whiteFace" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".62" stop-color="#e6efff"/><stop offset="1" stop-color="#b7c8e8"/></linearGradient>
+  <linearGradient id="joint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#526d9c"/><stop offset=".3" stop-color="#1b2b4a"/><stop offset="1" stop-color="#060e21"/></linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#102c61"/><stop offset=".5" stop-color="#07142e"/><stop offset="1" stop-color="#020817"/></linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d5ffff"/><stop offset=".25" stop-color="#66f7ff"/><stop offset="1" stop-color="#09a8ff"/></linearGradient>
+  <radialGradient id="gold"><stop stop-color="#fffde1"/><stop offset=".48" stop-color="#ffdc68"/><stop offset="1" stop-color="#f08c08"/></radialGradient>
+  <filter id="shadow" x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="14"/></filter>
+  <style>
+    .body-bob{transform-origin:250px 340px;animation:bodyBob 2.8s ease-in-out infinite}
+    .leg-l{transform-origin:205px 474px;animation:legL .72s ease-in-out infinite}
+    .leg-r{transform-origin:292px 474px;animation:legR .72s ease-in-out infinite}
+    .arm-l{transform-origin:143px 323px;animation:armL 1.4s ease-in-out infinite}
+    .arm-r{transform-origin:359px 323px;animation:armR 2.1s ease-in-out infinite}
+    .antenna{transform-origin:250px 76px;animation:antenna 2.6s ease-in-out infinite}
+    .eyes{animation:blink 4.8s ease-in-out infinite}
+    @keyframes bodyBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+    @keyframes legL{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-8deg)}}
+    @keyframes legR{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(8deg)}}
+    @keyframes armL{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(7deg)}}
+    @keyframes armR{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-5deg)}}
+    @keyframes antenna{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+    @keyframes blink{0%,46%,50%,100%{opacity:1}48%{opacity:.12}}
+    @media(prefers-reduced-motion:reduce){.body-bob,.leg-l,.leg-r,.arm-l,.arm-r,.antenna,.eyes{animation:none}}
+  </style>
+</defs>
+
+<!-- soft floating shadow -->
+<ellipse cx="250" cy="621" rx="125" ry="18" fill="#164da6" opacity=".16" filter="url(#softGlow)"/>
+<ellipse cx="250" cy="621" rx="105" ry="12" fill="#0c347e" opacity=".15"/>
+
+<!-- legs and mechanical feet -->
+<g class="leg-l">
+  <path d="M183 455h53v70h-53z" fill="url(#joint)" stroke="#071a48" stroke-width="6"/>
+  <ellipse cx="209" cy="487" rx="32" ry="25" fill="url(#joint)" stroke="#7793c2" stroke-width="5"/>
+  <ellipse cx="209" cy="487" rx="15" ry="12" fill="#102b62" stroke="#38cfff" stroke-width="5"/>
+  <path d="M172 505q37-15 69 5l-8 66q-29 21-70-1z" fill="url(#blue)" stroke="#082a7b" stroke-width="7"/>
+  <path d="M180 519q25-12 49 1l-5 32q-23 13-47-1z" fill="url(#whiteMetal)" stroke="#9bb6de" stroke-width="4"/>
+  <path d="M169 565q30 10 69-2l14 22q4 13-12 18h-79q-17-2-12-19z" fill="url(#blueSide)" stroke="#071e59" stroke-width="7"/>
+  <path d="M160 588h78" stroke="#a9d8ff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M171 598h62" stroke="#061d51" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g class="leg-r">
+  <path d="M269 455h53v70h-53z" fill="url(#joint)" stroke="#071a48" stroke-width="6"/>
+  <ellipse cx="295" cy="487" rx="32" ry="25" fill="url(#joint)" stroke="#7793c2" stroke-width="5"/>
+  <ellipse cx="295" cy="487" rx="15" ry="12" fill="#102b62" stroke="#38cfff" stroke-width="5"/>
+  <path d="M271 507q35-17 72 0l11 59q-26 26-75 7z" fill="url(#blue)" stroke="#082a7b" stroke-width="7"/>
+  <path d="M282 522q25-12 49 0l7 31q-24 15-48 2z" fill="url(#whiteMetal)" stroke="#9bb6de" stroke-width="4"/>
+  <path d="M269 566q34 9 75-1l18 21q6 14-10 18h-83q-18-3-15-19z" fill="url(#blueSide)" stroke="#071e59" stroke-width="7"/>
+  <path d="M273 589h80" stroke="#a9d8ff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M282 599h65" stroke="#061d51" stroke-width="5" stroke-linecap="round"/>
+</g>
+
+<g class="body-bob">
+  <!-- lower torso and chest -->
+  <path d="M205 261h90l20 48-18 47h-94l-18-47z" fill="url(#joint)" stroke="#091b48" stroke-width="7"/>
+  <ellipse cx="250" cy="296" rx="38" ry="25" fill="url(#joint)" stroke="#8ba5ce" stroke-width="5"/>
+  <ellipse cx="250" cy="296" rx="19" ry="13" fill="#0d2b63" stroke="#31d8ff" stroke-width="5"/>
+
+  <!-- extended arm left -->
+  <g class="arm-l">
+    <path d="M157 321l-54 15-23 43 23 25 61-28z" fill="url(#blue)" stroke="#092e82" stroke-width="8"/>
+    <path d="M116 343l-24 31 16 15 36-19z" fill="url(#whiteMetal)" stroke="#94add5" stroke-width="4"/>
+    <ellipse cx="94" cy="375" rx="24" ry="27" fill="url(#joint)" stroke="#8ca7d4" stroke-width="6"/>
+    <ellipse cx="94" cy="375" rx="12" ry="13" fill="#0d2d68" stroke="#43dfff" stroke-width="5"/>
+    <path d="M68 361q-24-11-40 4-10 10 0 20l22 18q13 10 27-2l13-14z" fill="url(#blueSide)" stroke="#092a77" stroke-width="6"/>
+    <path d="M20 368q-12-3-15 7-2 8 9 14l14 8q12 4 17-7" fill="url(#whiteMetal)" stroke="#6d86b5" stroke-width="4"/>
+    <path d="M36 356q-7-13-19-9-9 5-4 16l8 13" fill="url(#whiteMetal)" stroke="#6d86b5" stroke-width="4"/>
+    <path d="M57 393q-4 13-16 12-10-2-9-13" fill="none" stroke="#a7d8ff" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- right arm -->
+  <g class="arm-r">
+    <path d="M346 321l53 24 10 51-34 15-44-44z" fill="url(#blue)" stroke="#092e82" stroke-width="8"/>
+    <path d="M359 345l32 19 3 28-25 7-24-31z" fill="url(#whiteMetal)" stroke="#94add5" stroke-width="4"/>
+    <ellipse cx="402" cy="381" rx="24" ry="27" fill="url(#joint)" stroke="#8ca7d4" stroke-width="6"/>
+    <ellipse cx="402" cy="381" rx="12" ry="13" fill="#0d2d68" stroke="#43dfff" stroke-width="5"/>
+    <path d="M414 397q16 4 28 20l-8 36q-5 17-21 11l-19-11 7-40z" fill="url(#blueSide)" stroke="#092a77" stroke-width="6"/>
+    <path d="M414 413l18 10-5 16-18-8z" fill="url(#whiteMetal)" stroke="#6d86b5" stroke-width="3"/>
+    <path d="M401 435l20 10-6 15-19-9z" fill="url(#whiteMetal)" stroke="#6d86b5" stroke-width="3"/>
+  </g>
+
+  <!-- torso shell -->
+  <path d="M166 313q10-32 44-37h80q34 6 45 37l-6 121q-4 34-36 45h-84q-32-11-36-45z" fill="url(#blueSide)" stroke="#082b7d" stroke-width="9" filter="url(#shadow)"/>
+  <path d="M184 316q8-20 30-23h72q23 3 31 23l-5 93q-5 24-29 29h-64q-24-5-29-29z" fill="url(#whiteMetal)" stroke="#8ea8d5" stroke-width="5"/>
+  <path d="M202 321q16-14 48-13t49 13l-6 72q-15 18-43 18t-43-18z" fill="url(#blue)" stroke="#0a3b9b" stroke-width="5"/>
+  <path d="M218 332q31-13 63 0" fill="none" stroke="#a8d8ff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M224 392q25 15 51 0" fill="none" stroke="#092b78" stroke-width="5" stroke-linecap="round"/>
+  <rect x="235" y="350" width="30" height="25" rx="8" fill="#09285e" stroke="#92c8ff" stroke-width="3"/>
+  <circle cx="250" cy="362" r="8" fill="url(#cyan)" filter="url(#glow)"/>
+  <path d="M181 421q69 26 138 0" fill="none" stroke="#a8d7ff" stroke-width="5" opacity=".7"/>
+  <circle cx="190" cy="318" r="5" fill="#d2eaff"/><circle cx="310" cy="318" r="5" fill="#d2eaff"/>
+  <path d="M190 443l-9 13m129-13 9 13" stroke="#0a2e80" stroke-width="7" stroke-linecap="round"/>
+</g>
+
+<!-- head antenna -->
+<g class="antenna">
+  <path d="M250 93V52" stroke="url(#joint)" stroke-width="15" stroke-linecap="round"/>
+  <path d="M250 84V52" stroke="#6dbdff" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="250" cy="50" rx="18" ry="10" fill="url(#whiteMetal)" stroke="#25477d" stroke-width="4"/>
+  <circle cx="250" cy="28" r="23" fill="url(#gold)" stroke="#d47c11" stroke-width="5" filter="url(#shadow)"/>
+  <circle cx="243" cy="19" r="7" fill="#fff" opacity=".65"/>
+</g>
+
+<!-- head outer shell and side modules -->
+<g filter="url(#shadow)">
+  <rect x="104" y="88" width="292" height="222" rx="78" fill="url(#blueSide)" stroke="#082874" stroke-width="9"/>
+  <path d="M139 111q24-18 57-18h113q36 0 53 24" fill="none" stroke="#bce3ff" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+  <path d="M117 153q-17 18-13 52l9 52q4 19 20 24l13-18-9-95z" fill="url(#whiteMetal)" stroke="#7794c7" stroke-width="6"/>
+  <path d="M383 153q17 18 13 52l-9 52q-4 19-20 24l-13-18 9-95z" fill="url(#whiteMetal)" stroke="#7794c7" stroke-width="6"/>
+  <ellipse cx="117" cy="207" rx="19" ry="35" fill="url(#joint)" stroke="#6e9bd7" stroke-width="5"/>
+  <ellipse cx="117" cy="207" rx="9" ry="22" fill="#0e3c9b" stroke="#42e8ff" stroke-width="5" filter="url(#glow)"/>
+  <ellipse cx="383" cy="207" rx="19" ry="35" fill="url(#joint)" stroke="#6e9bd7" stroke-width="5"/>
+  <ellipse cx="383" cy="207" rx="9" ry="22" fill="#0e3c9b" stroke="#42e8ff" stroke-width="5" filter="url(#glow)"/>
+  <rect x="132" y="116" width="236" height="166" rx="53" fill="url(#screen)" stroke="#a6d6ff" stroke-width="5"/>
+  <rect x="143" y="127" width="214" height="144" rx="43" fill="#07142d" stroke="#1b4e9e" stroke-width="3"/>
+  <path d="M157 139q93-33 187 0" fill="none" stroke="#2d70ca" stroke-width="3" opacity=".5"/>
+  <g class="eyes" filter="url(#glow)">
+    <path d="M178 194q5-35 27-35t29 35" fill="none" stroke="url(#cyan)" stroke-width="13" stroke-linecap="round"/>
+    <path d="M265 194q5-35 27-35t29 35" fill="none" stroke="url(#cyan)" stroke-width="13" stroke-linecap="round"/>
+  </g>
+  <path d="M219 225q31 30 62 0" fill="none" stroke="#6ff6ff" stroke-width="9" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M168 125q76-20 164 0" fill="none" stroke="#d4edff" stroke-width="3" opacity=".5"/>
+  <path d="M145 290q105 20 210 0" fill="none" stroke="#9bcfff" stroke-width="5"/>
+  <circle cx="151" cy="293" r="5" fill="#e1f3ff"/><circle cx="349" cy="293" r="5" fill="#e1f3ff"/>
+</g>
+
+<!-- decorative blue cheek lights -->
+<circle cx="155" cy="241" r="5" fill="#64f5ff" filter="url(#glow)"/>
+<circle cx="345" cy="241" r="5" fill="#64f5ff" filter="url(#glow)"/>
+</svg>
